@@ -1,4 +1,5 @@
 import { create } from "zustand";
+import type { CyclePayload, SymptomPayload } from "@/src/widgets/messageParser";
 
 export type WidgetName =
   | "symptom_form"
@@ -8,7 +9,7 @@ export type WidgetName =
   | "management_tabs"
   | "resource";
 
-interface Message {
+export interface Message {
   id: string;
   text: string;
   isAi: boolean;

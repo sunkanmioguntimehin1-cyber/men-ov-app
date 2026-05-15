@@ -1,6 +1,15 @@
 import { Linking, Text } from "react-native";
 
-export const ParseInlineFormatting = (text: string): React.ReactNode[] => {
+interface ParseInlineFormattingOptions {
+  textColor?: string;
+  linkColor?: string;
+}
+
+export const ParseInlineFormatting = (
+  text: string,
+  options?: ParseInlineFormattingOptions,
+): React.ReactNode[] => {
+  const { textColor = "white", linkColor = "#ADD8E6" } = options || {};
   const elements: React.ReactNode[] = [];
   let currentIndex = 0;
 
@@ -19,7 +28,7 @@ export const ParseInlineFormatting = (text: string): React.ReactNode[] => {
       elements.push(
         <Text
           key={match.index}
-          style={{ fontFamily: "PoppinsSemiBold", color: "white" }}
+          style={{ fontFamily: "PoppinsSemiBold", color: textColor }}
         >
           {boldText}
         </Text>
@@ -33,7 +42,7 @@ export const ParseInlineFormatting = (text: string): React.ReactNode[] => {
           <Text
             key={match.index}
             style={{
-              color: "#ADD8E6",
+              color: linkColor,
               textDecorationLine: "underline",
               fontFamily: "PoppinsRegular",
             }}

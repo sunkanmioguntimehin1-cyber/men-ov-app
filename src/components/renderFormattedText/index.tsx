@@ -1,7 +1,16 @@
 import { Text, View } from "react-native";
 import { ParseInlineFormatting } from "../parseInlineFormatting";
 
-export const RenderFormattedText = (text: string): React.ReactNode => {
+interface RenderFormattedTextOptions {
+  textColor?: string;
+  linkColor?: string;
+}
+
+export const RenderFormattedText = (
+  text: string,
+  options?: RenderFormattedTextOptions,
+): React.ReactNode => {
+  const { textColor = "white", linkColor = "#ADD8E6" } = options || {};
   const elements: React.ReactNode[] = [];
   const lines = text.split("\n");
 
@@ -13,15 +22,15 @@ export const RenderFormattedText = (text: string): React.ReactNode => {
 
     if (line.trim().startsWith("- ")) {
       const content = line.replace(/^-\s*/, "");
-      const formatted = ParseInlineFormatting(content);
+      const formatted = ParseInlineFormatting(content, { textColor, linkColor });
       elements.push(
         <View key={lineIndex} style={{ flexDirection: "row", marginBottom: 4 }}>
-          <Text style={{ color: "white", marginRight: 8, fontSize: 16 }}>
+          <Text style={{ color: textColor, marginRight: 8, fontSize: 16 }}>
             •
           </Text>
           <Text
             style={{
-              color: "white",
+              color: textColor,
               flex: 1,
               fontSize: 16,
               fontFamily: "PoppinsRegular",
@@ -32,12 +41,12 @@ export const RenderFormattedText = (text: string): React.ReactNode => {
         </View>
       );
     } else {
-      const formatted = ParseInlineFormatting(line);
+      const formatted = ParseInlineFormatting(line, { textColor, linkColor });
       elements.push(
         <Text
           key={lineIndex}
           style={{
-            color: "white",
+            color: textColor,
             fontSize: 16,
             marginBottom: 4,
             fontFamily: "PoppinsRegular",
